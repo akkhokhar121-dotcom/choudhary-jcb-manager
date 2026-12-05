@@ -1,0 +1,3 @@
+GitHub Pages upload package. Extract this ZIP and upload all 5 files (index.html, manifest.webmanifest, sw.js, icon-192.png, icon-512.png) to the repository root. Then enable Settings > Pages > Deploy from a branch > main > /(root) > Save. Wait for deployment. Open https://akkhokhar121-dotcom.github.io/choudhary-jcb-manager/ in Android Chrome and use menu > Install app.
+
+This is a PWA, not an APK. Local data remains in each browser; cloud sync and secure user accounts are not implemented.
