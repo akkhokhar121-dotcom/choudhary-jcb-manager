@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
-<title>Choudhary JCB Manager</title>
+<title>Choudhary JCB & Crane Manager</title>
 <style>
 :root{--navy:#14243a;--blue:#24527a;--gold:#f4b544;--bg:#f3f6fa;--card:#fff;--muted:#68778a;--line:#dce4ed;--green:#16794b;--red:#b42318}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,"Noto Sans Devanagari",sans-serif;color:#172333}
@@ -31,20 +31,20 @@ textarea{min-height:42px}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.btn.secondary{background:#e8eef5;color:#1b3856}.btn.danger{background:#b42318}
 table{width:100%;border-collapse:collapse;font-size:13px;min-width:650px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}th{background:#edf3f9;color:#34465c}
 .tablewrap{overflow:auto}.muted{color:var(--muted);font-size:12px}.hidden{display:none!important}.pill{display:inline-block;padding:4px 8px;border-radius:99px;background:#e8f5ee;color:var(--green);font-size:11px;font-weight:700}
-.notice{background:#fff7e6;border:1px solid #f2d28c;border-radius:12px;padding:12px;font-size:13px;line-height:1.5}
+.typechip{display:inline-block;padding:3px 8px;border-radius:99px;background:#e8eef5;color:#1b3856;font-size:11px;font-weight:700}.notice{background:#fff7e6;border:1px solid #f2d28c;border-radius:12px;padding:12px;font-size:13px;line-height:1.5}
 footer{color:var(--muted);font-size:12px;text-align:center;padding:20px}
 @media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}form{grid-template-columns:repeat(2,minmax(0,1fr))}.brand{font-size:18px}}
 @media(max-width:480px){form{grid-template-columns:1fr}.grid{gap:8px}.metric strong{font-size:19px}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><style>#loginGate{position:fixed;inset:0;background:#f3f6fa;z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px}#loginGate .loginbox{background:white;border:1px solid #dce4ed;border-radius:16px;padding:22px;max-width:420px;width:100%;box-shadow:0 8px 35px #14243a20}#loginGate h2{margin-bottom:8px}#loginGate input{margin:7px 0 12px}#cloudStatus{font-size:12px;color:#d7e4f2;margin-top:6px}</style></head>
-<body><div id="loginGate"><div class="loginbox"><h2>CHOUDHARY JCB MANAGER</h2><p class="muted">मालिक Login करें। मोबाइल और लैपटॉप का डेटा Cloud में Sync होगा।</p><form id="loginForm" style="display:block"><label>Email<input type="email" id="loginEmail" required autocomplete="username" placeholder="मालिक का Email"></label><label>Password<input type="password" id="loginPassword" required autocomplete="current-password" placeholder="Login Password"></label><button class="btn" type="submit" style="width:100%">Login</button></form><p id="loginMessage" class="muted" role="status"></p><p class="muted">Supabase Authentication में बनाया हुआ मालिक का Email और Password डालें। Database Password नहीं।</p></div></div>
-<header><div class="headerrow"><div><div class="brand">🟡 CHOUDHARY JCB MANAGER</div><div class="sub">JCB Fleet Management • Offline + Cloud Sync • Version 2.0</div></div><div><span id="roleBadge" class="pill">मालिक</span> <button class="btn secondary" id="syncBtn" type="button">Cloud Sync</button> <button class="btn secondary" id="logoutBtn" type="button">Logout</button><div id="cloudStatus">Cloud: Login आवश्यक</div></div></div></header>
+<body><div id="loginGate"><div class="loginbox"><h2>CHOUDHARY JCB & CRANE MANAGER</h2><p class="muted">मालिक Login करें। मोबाइल और लैपटॉप का डेटा Cloud में Sync होगा।</p><form id="loginForm" style="display:block"><label>Email<input type="email" id="loginEmail" required autocomplete="username" placeholder="मालिक का Email"></label><label>Password<input type="password" id="loginPassword" required autocomplete="current-password" placeholder="Login Password"></label><button class="btn" type="submit" style="width:100%">Login</button></form><p id="loginMessage" class="muted" role="status"></p><p class="muted">Supabase Authentication में बनाया हुआ मालिक का Email और Password डालें। Database Password नहीं।</p></div></div>
+<header><div class="headerrow"><div><div class="brand">🟡 CHOUDHARY JCB & CRANE MANAGER</div><div class="sub">Separate JCB & Crane Dashboards • Party-wise Hourly Rates • Offline + Cloud Sync • Version 3.0</div></div><div><span id="roleBadge" class="pill">मालिक</span> <button class="btn secondary" id="syncBtn" type="button">Cloud Sync</button> <button class="btn secondary" id="logoutBtn" type="button">Logout</button><div id="cloudStatus">Cloud: Login आवश्यक</div></div></div></header>
 <main>
 <div class="notice" id="offlineNotice">डेटा इस डिवाइस में भी सेव होता है। इंटरनेट उपलब्ध होने पर Cloud Sync से मोबाइल और लैपटॉप के बीच डेटा साझा होगा। Offline में एंट्री करें और इंटरनेट आने पर Cloud Sync दबाएँ।</div>
 <nav id="tabs">
-<button class="active" data-tab="dashboard">डैशबोर्ड</button><button data-tab="work">दैनिक काम</button><button data-tab="diesel">डीजल</button><button data-tab="expenses">अन्य खर्च</button><button data-tab="parties">पार्टी बही</button><button data-tab="machines">मशीनें</button><button data-tab="drivers">ड्राइवर</button><button data-tab="backup">Backup / Sync</button>
+<button class="active" data-tab="jcbDashboard">JCB Dashboard</button><button data-tab="craneDashboard">Crane Dashboard</button><button data-tab="work">दैनिक काम</button><button data-tab="diesel">डीजल</button><button data-tab="expenses">अन्य खर्च</button><button data-tab="parties">पार्टी बही</button><button data-tab="machines">मशीनें</button><button data-tab="drivers">ड्राइवर</button><button data-tab="backup">Backup / Sync</button>
 </nav>
-<section id="dashboard" class="tab">
+<section id="jcbDashboard" class="tab">
 <div class="grid">
 <div class="metric"><small>कुल काम के घंटे</small><strong id="mHours">0.0</strong></div>
 <div class="metric"><small>कुल बिलिंग</small><strong id="mBilling">₹0</strong></div>
@@ -58,8 +58,22 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:20px}
 <div class="card" style="margin-top:14px"><h2>हाल की दैनिक एंट्री</h2><div class="tablewrap"><table><thead><tr><th>तारीख</th><th>मशीन</th><th>पार्टी</th><th>घंटे</th><th>बिल</th><th>बाकी</th></tr></thead><tbody id="recentWork"></tbody></table></div></div>
 <p class="muted">*ऑपरेटिंग बचत = बिलिंग − डीजल − अन्य खर्च − ड्राइवर भुगतान। EMI, बीमा, टैक्स, मूल्यह्रास और मालिक की निकासी इसमें शामिल नहीं हैं।</p>
 </section>
+<section id="craneDashboard" class="tab hidden">
+<div class="grid">
+<div class="metric"><small>Crane काम के घंटे</small><strong id="cHours">0.0</strong></div>
+<div class="metric"><small>Crane कुल बिलिंग</small><strong id="cBilling">₹0</strong></div>
+<div class="metric"><small>Crane डीजल खर्च</small><strong id="cDiesel">₹0</strong></div>
+<div class="metric"><small>Crane अन्य खर्च</small><strong id="cExpense">₹0</strong></div>
+<div class="metric"><small>Crane ड्राइवर / ऑपरेटर भुगतान</small><strong id="cDriver">₹0</strong></div>
+<div class="metric"><small>Crane पार्टी से लेना बाकी</small><strong id="cDue">₹0</strong></div>
+<div class="metric"><small>Crane ऑपरेटिंग बचत*</small><strong id="cSurplus">₹0</strong></div>
+<div class="metric"><small>कुल Crane मशीनें</small><strong id="cMachines">0</strong></div>
+</div>
+<div class="card" style="margin-top:14px"><h2>Crane की हाल की दैनिक एंट्री</h2><div class="tablewrap"><table><thead><tr><th>तारीख</th><th>मशीन</th><th>पार्टी</th><th>घंटे</th><th>रेट/घंटा</th><th>बिल</th><th>बाकी</th></tr></thead><tbody id="craneRecentWork"></tbody></table></div></div>
+<p class="muted">*ऑपरेटिंग बचत = बिलिंग − डीजल − अन्य खर्च − ड्राइवर/ऑपरेटर भुगतान।</p>
+</section>
 <section id="work" class="tab hidden"><div class="card"><h2>दैनिक काम की एंट्री</h2><form id="workForm">
-<label>तारीख<input type="date" name="date" required></label><label>मशीन<select name="machine" class="machineSelect" required></select></label><label>पार्टी / ग्राहक<input name="party" required placeholder="पार्टी का नाम"></label>
+<label>तारीख<input type="date" name="date" required></label><label>मशीन<select name="machine" class="machineSelect" required></select></label><label>पार्टी / ग्राहक<input name="party" list="partyOptions" required placeholder="पार्टी चुनें या नाम लिखें" id="workParty"></label><datalist id="partyOptions"></datalist>
 <label>काम की जगह<input name="location" placeholder="गांव / साइट"></label><label>कुल घंटे<input type="number" name="hours" step="1" min="0" value="0" required></label><label>कुल मिनट<input type="number" name="minutes" step="1" min="0" max="59" value="0" required></label>
 <label>रेट / घंटा (₹)<input type="number" name="rate" min="0" step=".01" required></label><label>एडवांस मिला (₹)<input type="number" name="advance" min="0" step=".01" value="0"></label><label>ड्राइवर<select name="driver" class="driverSelect"><option value="">चुनें</option></select></label>
 <label style="grid-column:1/-1">नोट<input name="note" placeholder="काम / बिल की जानकारी"></label></form><div class="actions"><button class="btn" form="workForm">काम सेव करें</button></div></div>
@@ -67,54 +81,81 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:20px}
 <section id="diesel" class="tab hidden"><div class="card"><h2>डीजल एंट्री</h2><form id="dieselForm">
 <label>तारीख<input type="date" name="date" required></label><label>मशीन<select name="machine" class="machineSelect" required></select></label><label>लीटर<input type="number" name="litres" min="0" step=".01" required></label><label>रेट / लीटर (₹)<input type="number" name="rate" min="0" step=".01" required></label><label>पंप / सप्लायर<input name="supplier"></label><label>भुगतान किसने किया<input name="paidBy"></label></form><div class="actions"><button class="btn" form="dieselForm">डीजल सेव करें</button></div></div><div class="card"><h2>डीजल रिकॉर्ड</h2><div class="tablewrap"><table><thead><tr><th>तारीख</th><th>मशीन</th><th>लीटर</th><th>रेट</th><th>कुल</th><th>पंप</th><th></th></tr></thead><tbody id="dieselRows"></tbody></table></div></div></section>
 <section id="expenses" class="tab hidden"><div class="card"><h2>अन्य खर्च</h2><form id="expenseForm"><label>तारीख<input type="date" name="date" required></label><label>मशीन<select name="machine" class="machineSelect"><option value="">सभी / सामान्य</option></select></label><label>खर्च का प्रकार<select name="category"><option>Repair</option><option>Service</option><option>Tyre</option><option>Battery</option><option>Insurance</option><option>Permit</option><option>Challan</option><option>Food</option><option>Travel</option><option>Other</option></select></label><label>रकम (₹)<input type="number" name="amount" min="0" step=".01" required></label><label>किसको भुगतान<input name="paidTo"></label><label>विवरण<input name="description"></label></form><div class="actions"><button class="btn" form="expenseForm">खर्च सेव करें</button></div></div><div class="card"><h2>खर्च रिकॉर्ड</h2><div class="tablewrap"><table><thead><tr><th>तारीख</th><th>मशीन</th><th>कैटेगरी</th><th>विवरण</th><th>रकम</th><th></th></tr></thead><tbody id="expenseRows"></tbody></table></div></div></section>
-<section id="parties" class="tab hidden"><div class="card"><h2>पार्टी बही / पेमेंट एंट्री</h2><form id="paymentForm"><label>तारीख<input type="date" name="date" required></label><label>पार्टी का नाम<input name="party" required></label><label>पेमेंट मिला (₹)<input type="number" name="amount" min="0" step=".01" required></label><label>पेमेंट तरीका<select name="mode"><option>Cash</option><option>Bank</option><option>UPI</option><option>Other</option></select></label><label>रेफरेंस / नोट<input name="note"></label></form><div class="actions"><button class="btn" form="paymentForm">पेमेंट सेव करें</button></div></div><div class="card"><h2>पार्टी का बकाया</h2><div class="tablewrap"><table><thead><tr><th>पार्टी</th><th>कुल बिल</th><th>एडवांस</th><th>बाद का पेमेंट</th><th>बाकी</th></tr></thead><tbody id="partyRows"></tbody></table></div></div><div class="card"><h3>पेमेंट हिस्ट्री</h3><div class="tablewrap"><table><thead><tr><th>तारीख</th><th>पार्टी</th><th>रकम</th><th>तरीका</th><th>नोट</th><th></th></tr></thead><tbody id="paymentRows"></tbody></table></div></div></section>
-<section id="machines" class="tab hidden"><div class="card"><h2>मशीन जोड़ें</h2><form id="machineForm"><label>मशीन ID<input name="id" required placeholder="JCB-01"></label><label>मॉडल<input name="model" placeholder="3DX / 4DX"></label><label>रजिस्ट्रेशन नंबर<input name="reg"></label><label>डिफॉल्ट रेट / घंटा<input type="number" name="rate" min="0" step=".01"></label><label>शुरुआती मीटर<input type="number" name="meter" min="0" step=".1"></label><label>स्थिति<select name="status"><option>Active</option><option>Repair</option><option>Inactive</option></select></label></form><div class="actions"><button class="btn" form="machineForm">मशीन जोड़ें</button></div></div><div class="card"><h2>मशीन लिस्ट</h2><div class="tablewrap"><table><thead><tr><th>ID</th><th>मॉडल</th><th>रजिस्ट्रेशन</th><th>रेट/घंटा</th><th>मीटर</th><th>स्थिति</th><th></th></tr></thead><tbody id="machineRows"></tbody></table></div></div></section>
+<section id="parties" class="tab hidden">
+<div class="card"><h2>नई पार्टी जोड़ें / Default Hourly Rate</h2>
+<form id="partyMasterForm">
+<label>पार्टी का नाम<input name="name" required placeholder="पार्टी / ग्राहक का नाम"></label>
+<label>JCB Default Rate / घंटा (₹)<input type="number" name="jcbRate" min="0" step=".01" value="0"></label>
+<label>Crane Default Rate / घंटा (₹)<input type="number" name="craneRate" min="0" step=".01" value="0"></label>
+</form><div class="actions"><button class="btn" form="partyMasterForm">पार्टी सेव करें</button></div>
+<div class="tablewrap" style="margin-top:12px"><table><thead><tr><th>पार्टी</th><th>JCB Default Rate</th><th>Crane Default Rate</th><th></th></tr></thead><tbody id="partyMasterRows"></tbody></table></div>
+</div>
+<div class="card"><h2>पार्टी बही / पेमेंट एंट्री</h2><form id="paymentForm"><label>तारीख<input type="date" name="date" required></label><label>पार्टी का नाम<input name="party" required></label><label>पेमेंट मिला (₹)<input type="number" name="amount" min="0" step=".01" required></label><label>पेमेंट तरीका<select name="mode"><option>Cash</option><option>Bank</option><option>UPI</option><option>Other</option></select></label><label>रेफरेंस / नोट<input name="note"></label></form><div class="actions"><button class="btn" form="paymentForm">पेमेंट सेव करें</button></div></div><div class="card"><h2>पार्टी का बकाया</h2><div class="tablewrap"><table><thead><tr><th>पार्टी</th><th>कुल बिल</th><th>एडवांस</th><th>बाद का पेमेंट</th><th>बाकी</th></tr></thead><tbody id="partyRows"></tbody></table></div></div><div class="card"><h3>पेमेंट हिस्ट्री</h3><div class="tablewrap"><table><thead><tr><th>तारीख</th><th>पार्टी</th><th>रकम</th><th>तरीका</th><th>नोट</th><th></th></tr></thead><tbody id="paymentRows"></tbody></table></div></div></section>
+<section id="machines" class="tab hidden"><div class="card"><h2>मशीन जोड़ें</h2><form id="machineForm"><label>मशीन का प्रकार<select name="type"><option value="JCB">JCB</option><option value="Crane">Crane</option></select></label><label>मशीन ID<input name="id" required placeholder="JCB-01"></label><label>मॉडल<input name="model" placeholder="3DX / 4DX"></label><label>रजिस्ट्रेशन नंबर<input name="reg"></label><label>डिफॉल्ट रेट / घंटा<input type="number" name="rate" min="0" step=".01"></label><label>शुरुआती मीटर<input type="number" name="meter" min="0" step=".1"></label><label>स्थिति<select name="status"><option>Active</option><option>Repair</option><option>Inactive</option></select></label></form><div class="actions"><button class="btn" form="machineForm">मशीन जोड़ें</button></div></div><div class="card"><h2>मशीन लिस्ट</h2><div class="tablewrap"><table><thead><tr><th>प्रकार</th><th>ID</th><th>मॉडल</th><th>रजिस्ट्रेशन</th><th>रेट/घंटा</th><th>मीटर</th><th>स्थिति</th><th></th></tr></thead><tbody id="machineRows"></tbody></table></div></div></section>
 <section id="drivers" class="tab hidden"><div class="card"><h2>ड्राइवर जोड़ें / ड्यूटी</h2><form id="driverForm"><label>ड्राइवर का नाम<input name="name" required></label><label>मोबाइल नंबर<input name="phone"></label><label>मासिक / दैनिक वेतन (₹)<input type="number" name="wage" min="0" step=".01"></label></form><div class="actions"><button class="btn" form="driverForm">ड्राइवर जोड़ें</button></div></div><div class="card"><h2>ड्राइवर लिस्ट</h2><div class="tablewrap"><table><thead><tr><th>नाम</th><th>मोबाइल</th><th>वेतन</th><th></th></tr></thead><tbody id="driverRows"></tbody></table></div></div></section>
 <section id="backup" class="tab hidden"><div class="card"><h2>Backup और डेटा ट्रांसफर</h2><p>हर दिन के अंत में Backup डाउनलोड करके सुरक्षित रखें। दूसरे डिवाइस पर Restore करने से उस डिवाइस का मौजूदा डेटा बदल जाएगा।</p><div class="actions"><button class="btn" id="exportBtn">पूरा Backup डाउनलोड करें</button><label class="btn secondary" style="display:inline-flex;justify-content:center">Backup Restore करें<input id="importFile" type="file" accept="application/json" style="display:none"></label></div><p class="muted">अलग-अलग डिवाइस के बीच असली ऑटो Sync के लिए अगला वर्जन Cloud Server और सुरक्षित Login के साथ बनाना होगा।</p></div><div class="card"><h2>डेटा की जानकारी</h2><p id="dataInfo" class="muted"></p><button class="btn danger" id="clearBtn">सारा डेटा मिटाएँ</button></div></section>
 <footer>Choudhary JCB Manager • Owner Login + Cloud Sync • नियमित Backup रखें</footer>
 </main>
 <script>
 const KEY='choudhary_jcb_manager_v1';
-const blank=()=>({machines:[],drivers:[],work:[],diesel:[],expenses:[],payments:[]});
+const blank=()=>({machines:[],drivers:[],work:[],diesel:[],expenses:[],payments:[],parties:[]});
 let db=JSON.parse(localStorage.getItem(KEY)||'null')||blank();
 let role=localStorage.getItem('cjm_role')||'मालिक';
+db.parties=db.parties||[];db.machines=db.machines||[];db.work=db.work||[];db.diesel=db.diesel||[];db.expenses=db.expenses||[];db.payments=db.payments||[];db.drivers=db.drivers||[];db.machines.forEach(m=>{if(!m.type)m.type=/crane|ton|hydra/i.test((m.id||'')+' '+(m.model||''))?'Crane':'JCB'});
 const money=n=>'₹'+(Number(n)||0).toLocaleString('en-IN',{maximumFractionDigits:2});
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const save=()=>{localStorage.setItem(KEY,JSON.stringify(db));render();scheduleCloudSave()};
 const today=()=>new Date().toISOString().slice(0,10);
 document.querySelectorAll('input[type=date]').forEach(x=>x.value=today());
-function machineOpts(){return db.machines.map(m=>`<option value="${esc(m.id)}">${esc(m.id)}${m.model?' - '+esc(m.model):''}</option>`).join('')}
+function machineOpts(){return db.machines.map(m=>`<option value="${esc(m.id)}">${m.type==='Crane'?'Crane':'JCB'} • ${esc(m.id)}${m.model?' - '+esc(m.model):''}</option>`).join('')}
 function driverOpts(){return db.drivers.map(d=>`<option value="${esc(d.name)}">${esc(d.name)}</option>`).join('')}
+function machineType(machineId){return db.machines.find(m=>m.id===machineId)?.type||'JCB'}
+function partyRate(party,type){const p=db.parties.find(x=>x.name.toLowerCase()===String(party||'').trim().toLowerCase());return p?(type==='Crane'?Number(p.craneRate)||0:Number(p.jcbRate)||0):0}
+function fillPartyOptions(){const dl=document.getElementById('partyOptions');if(dl)dl.innerHTML=db.parties.map(p=>`<option value="${esc(p.name)}"></option>`).join('')}
 function fillSelects(){
  document.querySelectorAll('.machineSelect').forEach(s=>{let first=s.querySelector('option[value=""]');s.innerHTML=(first?'<option value="">'+first.textContent+'</option>':'')+machineOpts()});
  document.querySelectorAll('.driverSelect').forEach(s=>s.innerHTML='<option value="">चुनें</option>'+driverOpts());
+ fillPartyOptions();
 }
 function del(arr,id){if(role!=='मालिक'){alert('यह काम केवल मालिक कर सकता है।');return}if(confirm('क्या आप यह रिकॉर्ड हटाना चाहते हैं?')){db[arr]=db[arr].filter(x=>x.id!==id);save()}}
 function tableRows(id,rows){document.getElementById(id).innerHTML=rows||'<tr><td colspan="12" class="muted">अभी कोई रिकॉर्ड नहीं है।</td></tr>'}
+function renderDashboard(type,recentId){
+ const works=db.work.filter(x=>machineType(x.machine)===type), ids=new Set(db.machines.filter(m=>m.type===type).map(m=>m.id));
+ const dieselRows=db.diesel.filter(x=>ids.has(x.machine)), expenseRows=db.expenses.filter(x=>!x.machine||ids.has(x.machine));
+ const hours=works.reduce((a,x)=>a+(Number(x.hours)||0),0), billing=works.reduce((a,x)=>a+(Number(x.total)||0),0);
+ const diesel=dieselRows.reduce((a,x)=>a+(Number(x.total)||0),0), exp=expenseRows.reduce((a,x)=>a+(Number(x.amount)||0),0);
+ const due=works.reduce((a,x)=>a+(Number(x.due)||0),0);
+ const map=type==='Crane'?{h:'cHours',b:'cBilling',d:'cDiesel',e:'cExpense',dr:'cDriver',du:'cDue',s:'cSurplus',m:'cMachines'}:{h:'mHours',b:'mBilling',d:'mDiesel',e:'mExpense',dr:'mDriver',du:'mDue',s:'mSurplus',m:'mMachines'};
+ const put=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v};
+ put(map.h,hours.toFixed(1));put(map.b,money(billing));put(map.d,money(diesel));put(map.e,money(exp));put(map.dr,money(0));put(map.du,money(Math.max(0,due)));put(map.s,money(billing-diesel-exp));put(map.m,ids.size);
+ tableRows(recentId,works.slice().reverse().slice(0,8).map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.machine)}</td><td>${esc(x.party)}</td><td>${Number(x.hours).toFixed(2)}</td><td>${money(x.rate)}</td><td>${money(x.total)}</td><td>${money(x.due)}</td></tr>`).join(''));
+}
 function render(){
- fillSelects();
- let hours=db.work.reduce((s,x)=>s+x.hours,0), billing=db.work.reduce((s,x)=>s+x.total,0), diesel=db.diesel.reduce((s,x)=>s+x.total,0), exp=db.expenses.reduce((s,x)=>s+x.amount,0), driver=0;
- let due=db.work.reduce((s,x)=>s+x.due,0)-db.payments.reduce((s,x)=>s+x.amount,0);
- document.getElementById('mHours').textContent=hours.toFixed(1);document.getElementById('mBilling').textContent=money(billing);document.getElementById('mDiesel').textContent=money(diesel);document.getElementById('mExpense').textContent=money(exp);document.getElementById('mDriver').textContent=money(driver);document.getElementById('mDue').textContent=money(Math.max(0,due));document.getElementById('mSurplus').textContent=money(billing-diesel-exp-driver);document.getElementById('mMachines').textContent=db.machines.length;
- tableRows('recentWork',db.work.slice().reverse().slice(0,8).map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.machine)}</td><td>${esc(x.party)}</td><td>${Math.floor(x.hours)}घं ${Math.round((x.hours-Math.floor(x.hours))*60)}मि</td><td>${money(x.total)}</td><td>${money(x.due)}</td></tr>`).join(''));
+ fillSelects();renderDashboard('JCB','recentWork');renderDashboard('Crane','craneRecentWork');
  tableRows('workRows',db.work.slice().reverse().map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.machine)}</td><td>${esc(x.party)}</td><td>${Math.floor(x.hours)} घंटे ${Math.round((x.hours-Math.floor(x.hours))*60)} मिनट</td><td>${money(x.rate)}</td><td>${money(x.total)}</td><td>${money(x.advance)}</td><td>${money(x.due)}</td><td><button class="btn danger" onclick="del('work','${x.id}')">हटाएँ</button></td></tr>`).join(''));
  tableRows('dieselRows',db.diesel.slice().reverse().map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.machine)}</td><td>${x.litres}</td><td>${money(x.rate)}</td><td>${money(x.total)}</td><td>${esc(x.supplier)}</td><td><button class="btn danger" onclick="del('diesel','${x.id}')">हटाएँ</button></td></tr>`).join(''));
  tableRows('expenseRows',db.expenses.slice().reverse().map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.machine)}</td><td>${esc(x.category)}</td><td>${esc(x.description)}</td><td>${money(x.amount)}</td><td><button class="btn danger" onclick="del('expenses','${x.id}')">हटाएँ</button></td></tr>`).join(''));
- tableRows('machineRows',db.machines.map(x=>`<tr><td>${esc(x.id)}</td><td>${esc(x.model)}</td><td>${esc(x.reg)}</td><td>${money(x.rate)}</td><td>${x.meter||0}</td><td>${esc(x.status)}</td><td><button class="btn danger" onclick="del('machines','${x.uid}')">हटाएँ</button></td></tr>`).join(''));
+ tableRows('machineRows',db.machines.map(x=>`<tr><td><span class="typechip">${x.type||'JCB'}</span></td><td>${esc(x.id)}</td><td>${esc(x.model)}</td><td>${esc(x.reg)}</td><td>${money(x.rate)}</td><td>${x.meter||0}</td><td>${esc(x.status)}</td><td><button class="btn danger" onclick="del('machines','${x.uid}')">हटाएँ</button></td></tr>`).join(''));
  tableRows('driverRows',db.drivers.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.phone)}</td><td>${money(x.wage)}</td><td><button class="btn danger" onclick="del('drivers','${x.uid}')">हटाएँ</button></td></tr>`).join(''));
  const parties={};db.work.forEach(x=>{let p=parties[x.party]||{bill:0,advance:0,paid:0};p.bill+=x.total;p.advance+=x.advance;parties[x.party]=p});db.payments.forEach(x=>{let p=parties[x.party]||{bill:0,advance:0,paid:0};p.paid+=x.amount;parties[x.party]=p});
+ tableRows('partyMasterRows',db.parties.map(p=>`<tr><td>${esc(p.name)}</td><td>${money(p.jcbRate)}</td><td>${money(p.craneRate)}</td><td><button class="btn danger" onclick="deleteParty('${esc(p.name).replace(/'/g, '&#39;')}')">हटाएँ</button></td></tr>`).join(''));
  tableRows('partyRows',Object.entries(parties).map(([n,p])=>`<tr><td>${esc(n)}</td><td>${money(p.bill)}</td><td>${money(p.advance)}</td><td>${money(p.paid)}</td><td>${money(Math.max(0,p.bill-p.advance-p.paid))}</td></tr>`).join(''));
  tableRows('paymentRows',db.payments.slice().reverse().map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.party)}</td><td>${money(x.amount)}</td><td>${esc(x.mode)}</td><td>${esc(x.note)}</td><td><button class="btn danger" onclick="del('payments','${x.id}')">हटाएँ</button></td></tr>`).join(''));
  document.getElementById('dataInfo').textContent=`मशीनें: ${db.machines.length} | ड्राइवर: ${db.drivers.length} | काम की एंट्री: ${db.work.length} | डीजल एंट्री: ${db.diesel.length} | खर्च: ${db.expenses.length} | पेमेंट: ${db.payments.length}`;
  document.getElementById('roleBadge').textContent=role;
 }
+function updateWorkRate(){const f=document.getElementById('workForm');if(!f)return;const p=f.elements.party.value.trim(),t=machineType(f.elements.machine.value),r=partyRate(p,t);if(r>0)f.elements.rate.value=r}
+document.getElementById('workParty').addEventListener('change',updateWorkRate);
+document.querySelector('#workForm [name=machine]').addEventListener('change',updateWorkRate);
 function obj(form){return Object.fromEntries(new FormData(form).entries())}
 function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
-document.getElementById('workForm').addEventListener('submit',e=>{e.preventDefault();let x=obj(e.target),h=+x.hours||0,m=+x.minutes||0;if(m>59){alert('मिनट 0 से 59 के बीच रखें।');return}if(h===0&&m===0){alert('कुल घंटे या मिनट दर्ज करें।');return}let hours=+(h+m/60).toFixed(4),total=hours*+x.rate,advance=+x.advance||0;db.work.push({id:id(),...x,hours,rate:+x.rate,total,advance,due:Math.max(0,total-advance)});e.target.reset();e.target.querySelector('[name=date]').value=today();e.target.querySelector('[name=hours]').value=0;e.target.querySelector('[name=minutes]').value=0;save()});
+window.deleteParty=(name)=>{if(!confirm('पार्टी मास्टर से हटाएँ? पुरानी काम की एंट्री सुरक्षित रहेगी।'))return;db.parties=db.parties.filter(p=>p.name!==name);save()};
+document.getElementById('partyMasterForm').addEventListener('submit',e=>{e.preventDefault();const x=obj(e.target),name=x.name.trim();if(!name)return;const old=db.parties.find(p=>p.name.toLowerCase()===name.toLowerCase());if(old){old.name=name;old.jcbRate=+x.jcbRate||0;old.craneRate=+x.craneRate||0}else db.parties.push({name,jcbRate:+x.jcbRate||0,craneRate:+x.craneRate||0});e.target.reset();save()});
+document.getElementById('workForm').addEventListener('submit',e=>{e.preventDefault();let x=obj(e.target),h=+x.hours||0,m=+x.minutes||0;if(m>59){alert('मिनट 0 से 59 के बीच रखें।');return}if(h===0&&m===0){alert('कुल घंटे या मिनट दर्ज करें।');return}let hours=+(h+m/60).toFixed(4),total=hours*+x.rate,advance=+x.advance||0;db.work.push({id:id(),...x,workType:machineType(x.machine),hours,rate:+x.rate,total,advance,due:Math.max(0,total-advance)});e.target.reset();e.target.querySelector('[name=date]').value=today();e.target.querySelector('[name=hours]').value=0;e.target.querySelector('[name=minutes]').value=0;save()});
 document.getElementById('dieselForm').addEventListener('submit',e=>{e.preventDefault();let x=obj(e.target);db.diesel.push({id:id(),...x,litres:+x.litres,rate:+x.rate,total:+x.litres*+x.rate});e.target.reset();e.target.querySelector('[name=date]').value=today();save()});
 document.getElementById('expenseForm').addEventListener('submit',e=>{e.preventDefault();let x=obj(e.target);db.expenses.push({id:id(),...x,amount:+x.amount});e.target.reset();e.target.querySelector('[name=date]').value=today();save()});
 document.getElementById('paymentForm').addEventListener('submit',e=>{e.preventDefault();let x=obj(e.target);db.payments.push({id:id(),...x,amount:+x.amount});e.target.reset();e.target.querySelector('[name=date]').value=today();save()});
-document.getElementById('machineForm').addEventListener('submit',e=>{e.preventDefault();let x=obj(e.target);if(db.machines.some(m=>m.id.toLowerCase()===x.id.toLowerCase())){alert('यह Machine ID पहले से मौजूद है।');return}db.machines.push({uid:id(),...x,rate:+x.rate||0,meter:+x.meter||0});e.target.reset();save()});
+document.getElementById('machineForm').addEventListener('submit',e=>{e.preventDefault();let x=obj(e.target);if(db.machines.some(m=>m.id.toLowerCase()===x.id.toLowerCase())){alert('यह Machine ID पहले से मौजूद है।');return}db.machines.push({uid:id(),...x,type:x.type||'JCB',rate:+x.rate||0,meter:+x.meter||0});e.target.reset();save()});
 document.getElementById('driverForm').addEventListener('submit',e=>{e.preventDefault();let x=obj(e.target);db.drivers.push({uid:id(),...x,wage:+x.wage||0});e.target.reset();save()});
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.tab').forEach(x=>x.classList.add('hidden'));document.getElementById(b.dataset.tab).classList.remove('hidden')}));
 const SUPABASE_URL='https://zthhbpmpxuakdqsrsews.supabase.co';
